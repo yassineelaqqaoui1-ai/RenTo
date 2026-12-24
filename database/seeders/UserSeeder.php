@@ -2,16 +2,15 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 
-class UserSeeder extends Seeder
+class UserSeeder extends DemoSeeder
 {
-    public function run(): void
+    protected function seed(): void
     {
         $admin = User::firstOrNew([
-            'email' => 'admin@rento.ma'
+            'email' => 'admin@rento.ma',
         ]);
 
         $admin->name = 'Admin RenTo';
@@ -21,7 +20,7 @@ class UserSeeder extends Seeder
         $admin->save();
 
         $client = User::firstOrNew([
-            'email' => 'client@rento.ma'
+            'email' => 'client@rento.ma',
         ]);
 
         $client->name = 'Client Test';

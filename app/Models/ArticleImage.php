@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ArticleImage extends Model
 {
@@ -16,7 +17,10 @@ class ArticleImage extends Model
         'principale' => 'boolean',
     ];
 
-    public function article()
+    /**
+     * @return BelongsTo<Article, $this>
+     */
+    public function article(): BelongsTo
     {
         return $this->belongsTo(Article::class);
     }

@@ -2,13 +2,12 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\Article;
 use App\Models\Category;
 
-class ArticleSeeder extends Seeder
+class ArticleSeeder extends DemoSeeder
 {
-    public function run(): void
+    protected function seed(): void
     {
         $articles = [
             [

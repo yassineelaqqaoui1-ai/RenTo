@@ -2,20 +2,19 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
+use App\Models\Article;
 use App\Models\Location;
 use App\Models\User;
-use App\Models\Article;
 
-class LocationSeeder extends Seeder
+class LocationSeeder extends DemoSeeder
 {
-    public function run(): void
+    protected function seed(): void
     {
         $client = User::where('email', 'client@rento.ma')
-                      ->firstOrFail();
+            ->firstOrFail();
 
         $article = Article::where('nom', 'Renault Clio 5')
-                          ->firstOrFail();
+            ->firstOrFail();
 
         Location::updateOrCreate(
             [
@@ -33,7 +32,7 @@ class LocationSeeder extends Seeder
         );
 
         $article2 = Article::where('nom', 'Dell Latitude 5420')
-                           ->firstOrFail();
+            ->firstOrFail();
 
         Location::updateOrCreate(
             [

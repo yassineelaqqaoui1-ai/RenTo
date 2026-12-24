@@ -12,8 +12,8 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('article_id')
-                  ->constrained('articles')
-                  ->cascadeOnDelete();
+                ->constrained('articles')
+                ->cascadeOnDelete();
 
             $table->string('image');
             $table->boolean('principale')->default(false);
