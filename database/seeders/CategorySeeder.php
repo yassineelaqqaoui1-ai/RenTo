@@ -2,11 +2,12 @@
 
 namespace Database\Seeders;
 
+use Illuminate\Database\Seeder;
 use App\Models\Category;
 
-class CategorySeeder extends DemoSeeder
+class CategorySeeder extends Seeder
 {
-    protected function seed(): void
+    public function run(): void
     {
         $categories = [
             [

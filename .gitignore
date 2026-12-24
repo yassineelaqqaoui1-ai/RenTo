@@ -31,31 +31,3 @@ Thumbs.db
 *.sqlite3
 *.sqlite-wal
 *.sqlite-shm
-
-# Private keys
-*.pem
-*.key
-*.p12
-*.pfx
-*.openssh
-*.ppk
-id_rsa
-id_dsa
-id_ecdsa
-id_ed25519
-
-# Database exports
-*.sql
-*.sql.gz
-*.sql.zip
-*.sql.bz2
-*.sql.xz
-*.sql.zst
-*.sql.7z
-*.dump
-*.dump.gz
-*.dump.zip
-*.dump.bz2
-*.dump.xz
-*.dump.zst
-*.dump.7z

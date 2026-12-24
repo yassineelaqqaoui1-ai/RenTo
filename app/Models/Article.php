@@ -3,8 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Article extends Model
 {
@@ -25,26 +23,17 @@ class Article extends Model
         'quantite_stock' => 'integer',
     ];
 
-    /**
-     * @return BelongsTo<Category, $this>
-     */
-    public function category(): BelongsTo
+    public function category()
     {
         return $this->belongsTo(Category::class);
     }
 
-    /**
-     * @return HasMany<ArticleImage, $this>
-     */
-    public function images(): HasMany
+    public function images()
     {
         return $this->hasMany(ArticleImage::class);
     }
 
-    /**
-     * @return HasMany<Location, $this>
-     */
-    public function locations(): HasMany
+    public function locations()
     {
         return $this->hasMany(Location::class);
     }

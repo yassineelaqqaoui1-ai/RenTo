@@ -2,10 +2,16 @@
 
 namespace Database\Seeders;
 
-class DatabaseSeeder extends DemoSeeder
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
 {
-    protected function seed(): void
+    public function run(): void
     {
+        if (!app()->environment('local', 'testing')) {
+            return;
+        }
+
         $this->call([
             UserSeeder::class,
             CategorySeeder::class,

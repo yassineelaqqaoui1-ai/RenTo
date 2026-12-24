@@ -12,12 +12,12 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('user_id')
-                ->constrained('users')
-                ->restrictOnDelete();
+                  ->constrained('users')
+                  ->restrictOnDelete();
 
             $table->foreignId('article_id')
-                ->constrained('articles')
-                ->restrictOnDelete();
+                  ->constrained('articles')
+                  ->restrictOnDelete();
 
             $table->date('date_debut');
             $table->date('date_fin');
@@ -31,7 +31,7 @@ return new class extends Migration
                 'en_cours',
                 'terminee',
                 'annulee',
-                'refusee',
+                'refusee'
             ])->default('en_attente');
 
             $table->timestamps();

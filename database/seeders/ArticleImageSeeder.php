@@ -2,12 +2,13 @@
 
 namespace Database\Seeders;
 
+use Illuminate\Database\Seeder;
 use App\Models\Article;
 use App\Models\ArticleImage;
 
-class ArticleImageSeeder extends DemoSeeder
+class ArticleImageSeeder extends Seeder
 {
-    protected function seed(): void
+    public function run(): void
     {
         $images = [
             'Renault Clio 5' => 'images/articles/clio5.jpg',
@@ -20,7 +21,7 @@ class ArticleImageSeeder extends DemoSeeder
         foreach ($images as $nom => $image) {
 
             $article = Article::where('nom', $nom)
-                ->firstOrFail();
+                              ->firstOrFail();
 
             ArticleImage::updateOrCreate(
                 [

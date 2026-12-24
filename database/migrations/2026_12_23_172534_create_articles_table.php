@@ -12,8 +12,8 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('category_id')
-                ->constrained('categories')
-                ->restrictOnDelete();
+                  ->constrained('categories')
+                  ->restrictOnDelete();
 
             $table->string('nom');
             $table->text('description')->nullable();
@@ -23,14 +23,14 @@ return new class extends Migration
             $table->string('ville', 100);
 
             $table->enum('etat', [
-                'neuf', 'bon', 'moyen',
+                'neuf', 'bon', 'moyen'
             ])->default('bon');
 
             $table->enum('statut', [
                 'disponible',
                 'en_location',
                 'en_maintenance',
-                'desactive',
+                'desactive'
             ])->default('disponible');
 
             $table->timestamps();

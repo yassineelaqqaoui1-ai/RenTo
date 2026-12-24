@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Location extends Model
 {
@@ -26,18 +25,12 @@ class Location extends Model
         'prix_total' => 'decimal:2',
     ];
 
-    /**
-     * @return BelongsTo<User, $this>
-     */
-    public function user(): BelongsTo
+    public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * @return BelongsTo<Article, $this>
-     */
-    public function article(): BelongsTo
+    public function article()
     {
         return $this->belongsTo(Article::class);
     }
