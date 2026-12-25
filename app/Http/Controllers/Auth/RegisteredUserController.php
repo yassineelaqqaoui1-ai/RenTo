@@ -28,6 +28,6 @@ class RegisteredUserController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('auth.check');
+        return redirect()->route('client.dashboard');
     }
 }

@@ -21,7 +21,13 @@ class AuthenticatedSessionController extends Controller
         $request->authenticate();
         $request->session()->regenerate();
 
-        return redirect()->route('auth.check');
+        $route = match ($request->user()?->getAttribute('role')) {
+            'admin' => 'admin.dashboard',
+            'client' => 'client.dashboard',
+            default => abort(403),
+        };
+
+        return redirect()->route($route);
     }
 
     public function destroy(Request $request): RedirectResponse

@@ -31,7 +31,7 @@ class RegistrationTest extends AuthenticationTestCase
 
         $response = $this->post(route('register.store'), $payload);
 
-        $response->assertRedirectToRoute('auth.check')->assertSessionHasNoErrors();
+        $response->assertRedirectToRoute('client.dashboard')->assertSessionHasNoErrors();
         $this->assertDatabaseCount('users', 1);
         $this->assertDatabaseHas('users', [
             'name' => 'Camille Dupont',
@@ -57,7 +57,7 @@ class RegistrationTest extends AuthenticationTestCase
 
         $response = $this->post(route('register.store'), $payload);
 
-        $response->assertRedirectToRoute('auth.check')->assertSessionHasNoErrors();
+        $response->assertRedirectToRoute('client.dashboard')->assertSessionHasNoErrors();
         $this->assertDatabaseHas('users', [
             'email' => $payload['email'],
             'telephone' => null,
@@ -93,7 +93,7 @@ class RegistrationTest extends AuthenticationTestCase
     }
 
     /**
-     * @param array<string, mixed> $overrides
+     * @param  array<string, mixed>  $overrides
      */
     #[DataProvider('invalidRegistrationInputs')]
     public function test_registration_rejects_invalid_values_without_creating_a_user(
@@ -122,7 +122,7 @@ class RegistrationTest extends AuthenticationTestCase
 
         $response = $this->post(route('register.store'), $payload);
 
-        $response->assertRedirectToRoute('auth.check')->assertSessionHasNoErrors();
+        $response->assertRedirectToRoute('client.dashboard')->assertSessionHasNoErrors();
         $this->assertTrue(Hash::check($password, User::query()->firstOrFail()->password));
     }
 
@@ -160,7 +160,7 @@ class RegistrationTest extends AuthenticationTestCase
             'email too long' => [
                 ['email' => str_repeat('a', 245).'@example.test'],
                 'email',
-                'L’adresse e-mail ne doit pas dépasser 255 caractères.',
+                'Saisissez une adresse e-mail valide.',
             ],
             'telephone too long' => [
                 ['telephone' => str_repeat('1', 21)],

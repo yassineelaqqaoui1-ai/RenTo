@@ -2,7 +2,8 @@
 
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-use Illuminate\Http\RedirectResponse;
+use App\Http\Controllers\DashboardController;
+use App\Http\Middleware\EnsureUserHasRole;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,8 +19,14 @@ Route::middleware('guest')->group(function (): void {
 
 Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-    Route::view('/espace', 'auth.check')->name('auth.check');
-    Route::get('/dashboard', function (): RedirectResponse {
-        return redirect()->route('auth.check');
-    });
+    Route::get('/espace', [DashboardController::class, 'index'])->name('auth.check');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/admin/dashboard', [DashboardController::class, 'admin'])
+        ->middleware(EnsureUserHasRole::class.':admin')
+        ->name('admin.dashboard');
+
+    Route::get('/client/dashboard', [DashboardController::class, 'client'])
+        ->middleware(EnsureUserHasRole::class.':client')
+        ->name('client.dashboard');
 });
